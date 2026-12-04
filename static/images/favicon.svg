@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Crisp rounded-square background for browser tab visibility in both light & dark themes -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#F8F9FB" stroke="#DDE2EA" stroke-width="2"/>
+
+  <!-- Scaled slightly inward for balanced padding inside the icon tile -->
+  <g transform="translate(32 32) scale(0.86) translate(-32 -32)">
+    <!-- Abstract elliptical target -->
+    <ellipse cx="48.5" cy="31.5" rx="10.2" ry="4.3" stroke="#141820" stroke-width="2.3"/>
+    <ellipse cx="48.5" cy="31.5" rx="5.2" ry="2.0" stroke="#141820" stroke-width="1.1" opacity="0.28"/>
+
+    <!-- Secondary dashed trajectory -->
+    <path
+      d="M 16 49.5 Q 31 17.5 48.5 31.5"
+      stroke="#6E7887"
+      stroke-width="1.9"
+      stroke-dasharray="3.2 4.2"
+      stroke-linecap="round"
+    />
+
+    <!-- Primary solid trajectory -->
+    <path
+      d="M 8 41.5 Q 24 -1.5 48.5 31.5"
+      stroke="#1E4B7A"
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+
+    <!-- Launch origin points -->
+    <circle cx="8" cy="41.5" r="2.7" fill="#1E4B7A"/>
+    <circle cx="16" cy="49.5" r="2.3" fill="#F8F9FB" stroke="#6E7887" stroke-width="1.7"/>
+
+    <!-- Target convergence point -->
+    <circle cx="48.5" cy="31.5" r="2.5" fill="#1E4B7A"/>
+
+    <!-- Prominent projectile point exact on the solid trajectory apex -->
+    <circle cx="28.83" cy="17.17" r="6.4" fill="#1E4B7A" opacity="0.16"/>
+    <circle cx="28.83" cy="17.17" r="4.1" fill="#1E4B7A"/>
+  </g>
+</svg>

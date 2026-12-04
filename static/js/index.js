@@ -1,142 +1,268 @@
-window.HELP_IMPROVE_VIDEOJS = false;
+(() => {
+  'use strict';
 
-// More Works Dropdown Functionality
-function toggleMoreWorks() {
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (dropdown.classList.contains('show')) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    } else {
-        dropdown.classList.add('show');
-        button.classList.add('active');
+  /* 1. Sparse aiming points snapped to the 28px background dot-grid */
+  const initAimBackground = () => {
+    const svg = document.getElementById('bgAimLayer');
+    if (!svg) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const GRID = 28;
+    const ACCENT_RGB = '30, 75, 122';
+    const SLATE_RGB = '106, 118, 136';
+
+    const sessionSeed = Math.floor(Math.random() * 1e6);
+    const makeRng = (seed) => {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    };
+
+    const el = (tag, attrs) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      return node;
+    };
+
+    let lastWidth = 0;
+    let lastHeight = 0;
+
+    const render = () => {
+      const w = document.documentElement.clientWidth;
+      const h = Math.max(document.body.scrollHeight, window.innerHeight);
+
+      if (Math.abs(w - lastWidth) < 2 && Math.abs(h - lastHeight) < 20) return;
+      lastWidth = w;
+      lastHeight = h;
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('width', String(w));
+      svg.setAttribute('height', String(h));
+      svg.replaceChildren();
+
+      if (w < 640) return;
+
+      const rng = makeRng(sessionSeed);
+      const cols = Math.floor(w / GRID);
+      const rows = Math.floor(h / GRID);
+
+      const contentHalf = Math.min(490, w * 0.44);
+      const centerX = w / 2;
+
+      const points = [];
+      const minSpacingSq = (GRID * 6.5) ** 2;
+      const targetCount = Math.min(36, Math.max(10, Math.round((w * h) / 165000)));
+      let attempts = 0;
+
+      while (points.length < targetCount && attempts < targetCount * 28) {
+        attempts += 1;
+        const gx = 1 + Math.floor(rng() * Math.max(1, cols - 2));
+        const gy = 1 + Math.floor(rng() * Math.max(1, rows - 2));
+        const x = gx * GRID + 1;
+        const y = gy * GRID + 1;
+
+        const distFromCenter = Math.abs(x - centerX);
+        const inMargin = distFromCenter > contentHalf + 24;
+
+        if (!inMargin && rng() > 0.08) continue;
+
+        let tooClose = false;
+        for (let i = 0; i < points.length; i += 1) {
+          const dx = points[i].x - x;
+          const dy = points[i].y - y;
+          if (dx * dx + dy * dy < minSpacingSq) {
+            tooClose = true;
+            break;
+          }
+        }
+        if (tooClose) continue;
+
+        const roll = rng();
+        let kind = 'dot';
+        if (roll > 0.76 && inMargin) {
+          kind = 'reticle';
+        } else if (roll > 0.48) {
+          kind = 'crosshair';
+        }
+
+        points.push({ x, y, kind, inMargin });
+      }
+
+      const frag = document.createDocumentFragment();
+
+      const reticles = points.filter((p) => p.kind === 'reticle');
+      reticles.forEach((a) => {
+        let best = null;
+        let bestDist = 340;
+        for (let j = 0; j < points.length; j += 1) {
+          const b = points[j];
+          if (a === b) continue;
+          if ((a.x < centerX) !== (b.x < centerX)) continue;
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d > 140 && d < bestDist) {
+            bestDist = d;
+            best = b;
+          }
+        }
+        if (best) {
+          const midX = (a.x + best.x) / 2;
+          const midY = Math.min(a.y, best.y) - 24;
+          frag.appendChild(
+            el('path', {
+              d: `M ${best.x} ${best.y} Q ${midX} ${midY} ${a.x} ${a.y}`,
+              fill: 'none',
+              stroke: `rgba(${ACCENT_RGB}, 0.09)`,
+              'stroke-width': 1,
+              'stroke-dasharray': '3 5',
+            })
+          );
+        }
+      });
+
+      points.forEach((p) => {
+        const alpha = p.inMargin ? 1 : 0.4;
+
+        if (p.kind === 'dot') {
+          frag.appendChild(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: 4.5,
+              fill: `rgba(${ACCENT_RGB}, ${(0.08 * alpha).toFixed(3)})`,
+            })
+          );
+          frag.appendChild(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: 1.9,
+              fill: `rgba(${ACCENT_RGB}, ${(0.34 * alpha).toFixed(3)})`,
+            })
+          );
+        } else if (p.kind === 'crosshair') {
+          const gap = 3.5;
+          const arm = 7.5;
+          frag.appendChild(
+            el('path', {
+              d: `M ${p.x - arm} ${p.y} H ${p.x - gap} M ${p.x + gap} ${p.y} H ${p.x + arm} M ${p.x} ${p.y - arm} V ${p.y - gap} M ${p.x} ${p.y + gap} V ${p.y + arm}`,
+              stroke: `rgba(${SLATE_RGB}, ${(0.28 * alpha).toFixed(3)})`,
+              'stroke-width': 1,
+            })
+          );
+          frag.appendChild(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: 1.5,
+              fill: `rgba(${ACCENT_RGB}, ${(0.38 * alpha).toFixed(3)})`,
+            })
+          );
+        } else if (p.kind === 'reticle') {
+          frag.appendChild(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: 9.5,
+              fill: 'none',
+              stroke: `rgba(${ACCENT_RGB}, ${(0.18 * alpha).toFixed(3)})`,
+              'stroke-width': 1,
+            })
+          );
+          frag.appendChild(
+            el('path', {
+              d: `M ${p.x - 13} ${p.y} H ${p.x - 10.5} M ${p.x + 10.5} ${p.y} H ${p.x + 13} M ${p.x} ${p.y - 13} V ${p.y - 10.5} M ${p.x} ${p.y + 10.5} V ${p.y + 13}`,
+              stroke: `rgba(${ACCENT_RGB}, ${(0.22 * alpha).toFixed(3)})`,
+              'stroke-width': 1,
+            })
+          );
+          frag.appendChild(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: 2.2,
+              fill: `rgba(${ACCENT_RGB}, ${(0.42 * alpha).toFixed(3)})`,
+            })
+          );
+        }
+      });
+
+      svg.appendChild(frag);
+    };
+
+    let resizeTimer;
+    const scheduleRender = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 120);
+    };
+
+    window.addEventListener('resize', scheduleRender);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(scheduleRender).observe(document.body);
     }
-}
 
-// Close dropdown when clicking outside
-document.addEventListener('click', function(event) {
-    const container = document.querySelector('.more-works-container');
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (container && !container.contains(event.target)) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
+    render();
+  };
 
-// Close dropdown on escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        const dropdown = document.getElementById('moreWorksDropdown');
-        const button = document.querySelector('.more-works-btn');
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
+  /* 2. Viewport-aware muted autoplay loop for all showcase videos */
+  const initVideos = () => {
+    const videos = document.querySelectorAll('.showcase-video');
+    if (videos.length === 0) return;
 
-// Copy BibTeX to clipboard
-function copyBibTeX() {
-    const bibtexElement = document.getElementById('bibtex-code');
-    const button = document.querySelector('.copy-bibtex-btn');
-    const copyText = button.querySelector('.copy-text');
-    
-    if (bibtexElement) {
-        navigator.clipboard.writeText(bibtexElement.textContent).then(function() {
-            // Success feedback
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        }).catch(function(err) {
-            console.error('Failed to copy: ', err);
-            // Fallback for older browsers
-            const textArea = document.createElement('textarea');
-            textArea.value = bibtexElement.textContent;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-            
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        });
-    }
-}
+    const tryPlay = (video) => {
+      video.muted = true;
+      video.loop = true;
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {});
+      }
+    };
 
-// Scroll to top functionality
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+    videos.forEach((video) => {
+      video.muted = true;
+      video.loop = true;
     });
-}
 
-// Show/hide scroll to top button
-window.addEventListener('scroll', function() {
-    const scrollButton = document.querySelector('.scroll-to-top');
-    if (window.pageYOffset > 300) {
-        scrollButton.classList.add('visible');
-    } else {
-        scrollButton.classList.remove('visible');
-    }
-});
-
-// Video carousel autoplay when in view
-function setupVideoCarouselAutoplay() {
-    const carouselVideos = document.querySelectorAll('.results-carousel video');
-    
-    if (carouselVideos.length === 0) return;
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const video = entry.target;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                // Video is in view, play it
-                video.play().catch(e => {
-                    // Autoplay failed, probably due to browser policy
-                    console.log('Autoplay prevented:', e);
-                });
+              tryPlay(entry.target);
             } else {
-                // Video is out of view, pause it
-                video.pause();
+              entry.target.pause();
             }
-        });
-    }, {
-        threshold: 0.5 // Trigger when 50% of the video is visible
-    });
-    
-    carouselVideos.forEach(video => {
-        observer.observe(video);
-    });
-}
+          });
+        },
+        { threshold: 0.2 }
+      );
 
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
-
-    var options = {
-		slidesToScroll: 1,
-		slidesToShow: 1,
-		loop: true,
-		infinite: true,
-		autoplay: true,
-		autoplaySpeed: 5000,
+      videos.forEach((video) => observer.observe(video));
+    } else {
+      videos.forEach(tryPlay);
     }
+  };
 
-	// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-	
-    bulmaSlider.attach();
-    
-    // Setup video autoplay for carousel
-    setupVideoCarouselAutoplay();
+  /* 3. Back-to-top button */
+  const initBackToTop = () => {
+    const backToTop = document.querySelector('.back-to-top');
+    if (!backToTop) return;
 
-})
+    const toggleVisibility = () => {
+      backToTop.classList.toggle('visible', window.scrollY > 420);
+    };
+
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    toggleVisibility();
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  };
+
+  initAimBackground();
+  initVideos();
+  initBackToTop();
+})();
