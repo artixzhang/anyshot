@@ -206,10 +206,13 @@
     render();
   };
 
-  /* 2. Viewport-aware muted autoplay loop for all showcase videos */
+  /* 2. Viewport-aware muted autoplay loop + hover/tap-to-show controls */
   const initVideos = () => {
     const videos = document.querySelectorAll('.showcase-video');
     if (videos.length === 0) return;
+
+    const isFullscreen = () =>
+      Boolean(document.fullscreenElement || document.webkitFullscreenElement);
 
     const tryPlay = (video) => {
       video.muted = true;
@@ -223,6 +226,47 @@
     videos.forEach((video) => {
       video.muted = true;
       video.loop = true;
+      video.controls = false;
+
+      // Desktop hover: show native controls only while pointer is over the video
+      video.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          video.controls = true;
+        }
+      });
+
+      video.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse' && !isFullscreen()) {
+          video.controls = false;
+        }
+      });
+
+      // Touch devices: reveal controls on tap
+      video.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' && !video.controls) {
+          video.controls = true;
+        }
+      });
+
+      // Keyboard accessibility
+      video.addEventListener('focus', () => {
+        video.controls = true;
+      });
+      video.addEventListener('blur', () => {
+        if (!isFullscreen()) {
+          video.controls = false;
+        }
+      });
+    });
+
+    // Hide touch-revealed controls when tapping outside
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      videos.forEach((video) => {
+        if (!video.contains(e.target) && !isFullscreen()) {
+          video.controls = false;
+        }
+      });
     });
 
     if ('IntersectionObserver' in window) {
