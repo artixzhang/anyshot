@@ -171,27 +171,27 @@ a {
 
 .author-name {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 400;
   letter-spacing: 0;
-  color: #3E4652;
+  color: #2360A5;
 }
 
 .author-name.is-first {
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #1A4D8F;
 }
 
 .author-item a {
-  transition: color var(--transition);
+  transition: opacity var(--transition);
 }
 
 .author-item a:hover {
-  color: var(--accent);
+  opacity: 0.75;
 }
 
 .corresponding-mark {
-  color: var(--accent);
+  color: #2360A5;
   font-size: 0.72em;
   font-weight: 600;
   margin-left: 0.1em;
@@ -200,20 +200,23 @@ a {
 }
 
 .affiliation {
-  margin: 0.75rem 0 0;
+  margin: 0.9rem 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.6rem;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #5E6775;
 }
 
 .author-note {
-  margin: 0.25rem 0 0;
+  margin: 0.3rem 0 0;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 400;
-  color: var(--ink-muted);
+  color: #8C95A3;
 }
 
 .author-note .corresponding-mark {
