@@ -1,17 +1,18 @@
 (() => {
   'use strict';
 
-  /* 1. Sparse aiming points snapped to the 28px background dot-grid */
+  /* 1. Sparse holographic aiming reticles snapped to the 28px dot-matrix */
   const initAimBackground = () => {
     const svg = document.getElementById('bgAimLayer');
     if (!svg) return;
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const GRID = 28;
-    const ACCENT_RGB = '30, 75, 122';
-    const SLATE_RGB = '106, 118, 136';
+    const CYAN_RGB = '24, 230, 255';
+    const MAGENTA_RGB = '255, 46, 168';
+    const SLATE_RGB = '138, 168, 202';
 
-    const sessionSeed = Math.floor(Math.random() * 1e6);
+    const sessionSeed = 4037;
     const makeRng = (seed) => {
       let s = seed % 2147483647;
       if (s <= 0) s += 2147483646;
@@ -43,21 +44,21 @@
       svg.setAttribute('height', String(h));
       svg.replaceChildren();
 
-      if (w < 640) return;
+      if (w < 680) return;
 
       const rng = makeRng(sessionSeed);
       const cols = Math.floor(w / GRID);
       const rows = Math.floor(h / GRID);
 
-      const contentHalf = Math.min(490, w * 0.44);
+      const contentHalf = Math.min(520, w * 0.44);
       const centerX = w / 2;
 
       const points = [];
-      const minSpacingSq = (GRID * 6.5) ** 2;
-      const targetCount = Math.min(36, Math.max(10, Math.round((w * h) / 165000)));
+      const minSpacingSq = (GRID * 7.2) ** 2;
+      const targetCount = Math.min(34, Math.max(10, Math.round((w * h) / 185000)));
       let attempts = 0;
 
-      while (points.length < targetCount && attempts < targetCount * 28) {
+      while (points.length < targetCount && attempts < targetCount * 30) {
         attempts += 1;
         const gx = 1 + Math.floor(rng() * Math.max(1, cols - 2));
         const gy = 1 + Math.floor(rng() * Math.max(1, rows - 2));
@@ -67,7 +68,7 @@
         const distFromCenter = Math.abs(x - centerX);
         const inMargin = distFromCenter > contentHalf + 24;
 
-        if (!inMargin && rng() > 0.08) continue;
+        if (!inMargin && rng() > 0.05) continue;
 
         let tooClose = false;
         for (let i = 0; i < points.length; i += 1) {
@@ -82,13 +83,13 @@
 
         const roll = rng();
         let kind = 'dot';
-        if (roll > 0.76 && inMargin) {
+        if (roll > 0.74 && inMargin) {
           kind = 'reticle';
-        } else if (roll > 0.48) {
+        } else if (roll > 0.45) {
           kind = 'crosshair';
         }
 
-        points.push({ x, y, kind, inMargin });
+        points.push({ x, y, kind, inMargin, alt: rng() > 0.72 });
       }
 
       const frag = document.createDocumentFragment();
@@ -96,7 +97,7 @@
       const reticles = points.filter((p) => p.kind === 'reticle');
       reticles.forEach((a) => {
         let best = null;
-        let bestDist = 340;
+        let bestDist = 360;
         for (let j = 0; j < points.length; j += 1) {
           const b = points[j];
           if (a === b) continue;
@@ -109,37 +110,38 @@
         }
         if (best) {
           const midX = (a.x + best.x) / 2;
-          const midY = Math.min(a.y, best.y) - 24;
+          const midY = Math.min(a.y, best.y) - 26;
           frag.appendChild(
             el('path', {
               d: `M ${best.x} ${best.y} Q ${midX} ${midY} ${a.x} ${a.y}`,
               fill: 'none',
-              stroke: `rgba(${ACCENT_RGB}, 0.09)`,
+              stroke: `rgba(${a.alt ? MAGENTA_RGB : CYAN_RGB}, 0.14)`,
               'stroke-width': 1,
-              'stroke-dasharray': '3 5',
+              'stroke-dasharray': '3 6',
             })
           );
         }
       });
 
       points.forEach((p) => {
-        const alpha = p.inMargin ? 1 : 0.4;
+        const alpha = p.inMargin ? 1 : 0.35;
+        const accent = p.alt ? MAGENTA_RGB : CYAN_RGB;
 
         if (p.kind === 'dot') {
           frag.appendChild(
             el('circle', {
               cx: p.x,
               cy: p.y,
-              r: 4.5,
-              fill: `rgba(${ACCENT_RGB}, ${(0.08 * alpha).toFixed(3)})`,
+              r: 5,
+              fill: `rgba(${accent}, ${(0.12 * alpha).toFixed(3)})`,
             })
           );
           frag.appendChild(
             el('circle', {
               cx: p.x,
               cy: p.y,
-              r: 1.9,
-              fill: `rgba(${ACCENT_RGB}, ${(0.34 * alpha).toFixed(3)})`,
+              r: 1.8,
+              fill: `rgba(${accent}, ${(0.52 * alpha).toFixed(3)})`,
             })
           );
         } else if (p.kind === 'crosshair') {
@@ -148,7 +150,7 @@
           frag.appendChild(
             el('path', {
               d: `M ${p.x - arm} ${p.y} H ${p.x - gap} M ${p.x + gap} ${p.y} H ${p.x + arm} M ${p.x} ${p.y - arm} V ${p.y - gap} M ${p.x} ${p.y + gap} V ${p.y + arm}`,
-              stroke: `rgba(${SLATE_RGB}, ${(0.28 * alpha).toFixed(3)})`,
+              stroke: `rgba(${SLATE_RGB}, ${(0.32 * alpha).toFixed(3)})`,
               'stroke-width': 1,
             })
           );
@@ -157,7 +159,7 @@
               cx: p.x,
               cy: p.y,
               r: 1.5,
-              fill: `rgba(${ACCENT_RGB}, ${(0.38 * alpha).toFixed(3)})`,
+              fill: `rgba(${accent}, ${(0.55 * alpha).toFixed(3)})`,
             })
           );
         } else if (p.kind === 'reticle') {
@@ -167,14 +169,14 @@
               cy: p.y,
               r: 9.5,
               fill: 'none',
-              stroke: `rgba(${ACCENT_RGB}, ${(0.18 * alpha).toFixed(3)})`,
+              stroke: `rgba(${accent}, ${(0.28 * alpha).toFixed(3)})`,
               'stroke-width': 1,
             })
           );
           frag.appendChild(
             el('path', {
-              d: `M ${p.x - 13} ${p.y} H ${p.x - 10.5} M ${p.x + 10.5} ${p.y} H ${p.x + 13} M ${p.x} ${p.y - 13} V ${p.y - 10.5} M ${p.x} ${p.y + 10.5} V ${p.y + 13}`,
-              stroke: `rgba(${ACCENT_RGB}, ${(0.22 * alpha).toFixed(3)})`,
+              d: `M ${p.x - 13.5} ${p.y} H ${p.x - 10.5} M ${p.x + 10.5} ${p.y} H ${p.x + 13.5} M ${p.x} ${p.y - 13.5} V ${p.y - 10.5} M ${p.x} ${p.y + 10.5} V ${p.y + 13.5}`,
+              stroke: `rgba(${accent}, ${(0.36 * alpha).toFixed(3)})`,
               'stroke-width': 1,
             })
           );
@@ -182,8 +184,8 @@
             el('circle', {
               cx: p.x,
               cy: p.y,
-              r: 2.2,
-              fill: `rgba(${ACCENT_RGB}, ${(0.42 * alpha).toFixed(3)})`,
+              r: 2.1,
+              fill: `rgba(${accent}, ${(0.62 * alpha).toFixed(3)})`,
             })
           );
         }
@@ -206,7 +208,7 @@
     render();
   };
 
-  /* 2. Viewport-aware muted autoplay loop + hover/tap-to-show controls */
+  /* 2. Viewport-aware muted autoplay loop + hover/tap controls + audio toggle */
   const initVideos = () => {
     const videos = document.querySelectorAll('.showcase-video');
     if (videos.length === 0) return;
@@ -215,7 +217,6 @@
       Boolean(document.fullscreenElement || document.webkitFullscreenElement);
 
     const tryPlay = (video) => {
-      video.muted = true;
       video.loop = true;
       const promise = video.play();
       if (promise && typeof promise.catch === 'function') {
@@ -228,7 +229,6 @@
       video.loop = true;
       video.controls = false;
 
-      // Desktop hover: show native controls only while pointer is over the video
       video.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'mouse') {
           video.controls = true;
@@ -241,14 +241,12 @@
         }
       });
 
-      // Touch devices: reveal controls on tap
       video.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'mouse' && !video.controls) {
           video.controls = true;
         }
       });
 
-      // Keyboard accessibility
       video.addEventListener('focus', () => {
         video.controls = true;
       });
@@ -259,7 +257,6 @@
       });
     });
 
-    // Hide touch-revealed controls when tapping outside
     document.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
       videos.forEach((video) => {
@@ -267,6 +264,31 @@
           video.controls = false;
         }
       });
+    });
+
+    document.querySelectorAll('[data-audio-for]').forEach((btn) => {
+      const target = document.getElementById(btn.dataset.audioFor);
+      if (!target) return;
+      const label = btn.querySelector('.audio-label');
+
+      const syncState = () => {
+        const unmuted = !target.muted;
+        btn.classList.toggle('is-unmuted', unmuted);
+        btn.setAttribute('aria-label', unmuted ? 'Mute video audio' : 'Unmute video audio');
+        if (label) label.textContent = unmuted ? 'Sound On' : 'Muted';
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        target.muted = !target.muted;
+        if (!target.muted) {
+          tryPlay(target);
+        }
+        syncState();
+      });
+
+      target.addEventListener('volumechange', syncState);
+      syncState();
     });
 
     if ('IntersectionObserver' in window) {
@@ -289,7 +311,41 @@
     }
   };
 
-  /* 3. Back-to-top button */
+  /* 3. Scroll-position active highlight for floating nav pill */
+  const initNavSpy = () => {
+    const links = Array.from(document.querySelectorAll('[data-nav]'));
+    if (links.length === 0) return;
+
+    const sections = links
+      .map((a) => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      links.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+    };
+
+    const update = () => {
+      if (window.scrollY < 260) {
+        setActive(sections[0].id);
+        return;
+      }
+
+      const anchorY = window.innerHeight * 0.34;
+      let current = sections[0].id;
+      for (let i = 0; i < sections.length; i += 1) {
+        if (sections[i].getBoundingClientRect().top <= anchorY) {
+          current = sections[i].id;
+        }
+      }
+      setActive(current);
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  };
+
+  /* 4. Back-to-top button */
   const initBackToTop = () => {
     const backToTop = document.querySelector('.back-to-top');
     if (!backToTop) return;
@@ -308,5 +364,6 @@
 
   initAimBackground();
   initVideos();
+  initNavSpy();
   initBackToTop();
 })();

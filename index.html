@@ -5,101 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>AnyShot</title>
-  <meta name="description" content="AnyShot: High-precision throwing across diverse motions and arbitrary positions, demonstrated across humanoid embodiments.">
+  <meta name="description" content="AnyShot: High-precision throwing across diverse motions, arbitrary positions, vision-guided outdoor shooting, and distinct humanoid embodiments.">
   <meta name="author" content="Artix Zhang, Yinhuai Wang, Qihan Zhao, Zhixing Zhang, Jiaxin Guo, Jiayang He, Ping Tan">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#080C13">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="AnyShot">
-  <meta property="og:description" content="High-precision throwing across diverse motions and arbitrary positions.">
+  <meta property="og:description" content="High-precision throwing across diverse motions and arbitrary positions — including vision-guided outdoor shooting.">
   <meta property="og:site_name" content="AnyShot">
-  <meta property="og:image" content="static/images/overview.png">
+  <meta property="og:image" content="static/images/vision_only_cover.jpg">
 
-  <!-- Page Icon -->
-  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
-  <link rel="apple-touch-icon" href="static/images/favicon.svg">
-
-  <!-- Typography: Arvo + Source Sans 3 & Noto Sans SC -->
+  <!-- Unified Exo 2 Typography (+ Noto Sans SC fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/index.css">
   <script defer src="static/js/index.js"></script>
 </head>
 <body>
 
-  <!-- Precision Aiming Reticles Layer (scrolls with the 28px dot-grid) -->
+  <!-- Atmospheric Background + Document-Locked Precision Aiming Reticles -->
+  <div class="bg-atmosphere" aria-hidden="true"></div>
   <svg class="bg-aim-layer" id="bgAimLayer" aria-hidden="true"></svg>
 
-  <!-- Header -->
+  <!-- Subtle Floating Section Navigation -->
+  <nav class="top-nav" aria-label="Page sections">
+    <div class="nav-pill">
+      <a href="#abstract" class="nav-link is-active" data-nav="abstract">Abstract</a>
+      <a href="#continuous-shots" class="nav-link" data-nav="continuous-shots">50/50 Streak</a>
+      <a href="#vision-shooting" class="nav-link" data-nav="vision-shooting">Vision Shooting</a>
+      <a href="#long-range" class="nav-link" data-nav="long-range">Long-Range</a>
+      <a href="#expressive-motions" class="nav-link" data-nav="expressive-motions">Dynamic</a>
+      <a href="#cross-embodiment" class="nav-link" data-nav="cross-embodiment">AgiBot A3</a>
+    </div>
+  </nav>
+
+  <!-- Hero Header: Holographic Prism Aesthetic, Pure Exo 2 Typography, No Icon -->
   <header class="site-header">
     <div class="container">
-      <div class="title-lockup">
-        <img
-          src="static/images/logo.svg"
-          alt="AnyShot logo"
-          class="title-logo"
-          width="54"
-          height="54"
-        >
+      <div class="hero-prism">
+        <!-- Precision Vector Corner Brackets -->
+        <svg class="prism-svg corner-tl" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <path d="M1 38V20L20 1H38" stroke="#18E6FF" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+        <svg class="prism-svg corner-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M0 1H27V28" stroke="#FFE642" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+        <svg class="prism-svg corner-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M1 0V27H28" stroke="#18E6FF" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+        <svg class="prism-svg corner-br" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <path d="M0 37H18L37 18V0" stroke="#FF2EA8" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+
         <h1 class="project-title">AnyShot</h1>
-      </div>
 
-      <p class="project-subtitle">
-        High-Precision Throwing Across Diverse Motions and Arbitrary Positions
-      </p>
+        <div class="prism-rule" aria-hidden="true">
+          <span class="rule-tick-left"></span>
+          <span class="rule-line"></span>
+          <span class="rule-tick-right"></span>
+        </div>
 
-      <div class="authors-block" aria-label="Authors">
-        <ul class="author-list">
-          <li class="author-item"><span class="author-name is-first">Artix Zhang</span></li>
-          <li class="author-item"><span class="author-name">Yinhuai Wang</span></li>
-          <li class="author-item"><span class="author-name">Qihan Zhao</span></li>
-          <li class="author-item"><span class="author-name">Zhixing Zhang</span></li>
-          <li class="author-item"><span class="author-name">Jiaxin Guo</span></li>
-          <li class="author-item"><span class="author-name">Jiayang He</span></li>
-          <li class="author-item"><span class="author-name">Ping Tan<sup class="corresponding-mark" title="Corresponding Author">&dagger;</sup></span></li>
-        </ul>
+        <p class="project-subtitle">
+          High-Precision Throwing Across Diverse Motions and Arbitrary Positions
+        </p>
 
-        <p class="affiliation"><span>HKUST</span><span>SLAI</span></p>
-        <p class="author-note"><sup class="corresponding-mark">&dagger;</sup>Corresponding Author</p>
+        <div class="authors-block" aria-label="Authors">
+          <ul class="author-list">
+            <li class="author-item"><span class="author-name is-first">Artix Zhang</span></li>
+            <li class="author-item"><span class="author-name">Yinhuai Wang</span></li>
+            <li class="author-item"><span class="author-name">Qihan Zhao</span></li>
+            <li class="author-item"><span class="author-name">Zhixing Zhang</span></li>
+            <li class="author-item"><span class="author-name">Jiaxin Guo</span></li>
+            <li class="author-item"><span class="author-name">Jiayang He</span></li>
+            <li class="author-item"><span class="author-name">Ping Tan<sup class="corresponding-mark" title="Corresponding Author">&dagger;</sup></span></li>
+          </ul>
+
+          <p class="affiliation"><span>HKUST</span><span>SLAI</span></p>
+          <p class="author-note"><sup class="corresponding-mark">&dagger;</sup>Corresponding Author</p>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main-content">
 
-    <!-- Overview Figure -->
-    <section id="overview" class="section-block overview-section" aria-label="Project Overview">
-      <div class="container">
-        <figure class="square-showcase">
-          <div class="media-frame">
-            <img
-              src="static/images/overview.png"
-              alt="Multi-position silhouette overlay showing the robot scoring from multiple distinct positions"
-              class="overview-image"
-            >
-          </div>
-          <figcaption class="figure-caption">
-            <span class="caption-label">Figure 1.</span>
-            <strong>Multi-position shooting composite.</strong> Overlaid video silhouettes illustrating accurate shots executed by the robot across distinct positions.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Abstract -->
+    <!-- Abstract (Open Editorial Typography Directly Beneath Hero — Zero Duplicate Box) -->
     <section id="abstract" class="section-block abstract-section" aria-labelledby="abstract-heading">
       <div class="container">
         <div class="abstract-inner">
           <h2 id="abstract-heading" class="abstract-title">Abstract</h2>
           <div class="abstract-body">
             <p>
-              <strong>AnyShot</strong> demonstrates high-precision robotic throwing and shooting across diverse athletic motions, arbitrary spatial positions, and distinct humanoid embodiments. Rather than being restricted to fixed launch spots or repetitive single-style motions, the system reliably hits targets across continuously varying positions while preserving expressive, natural body dynamics.
+              <strong>AnyShot</strong> demonstrates high-precision robotic throwing and shooting across diverse athletic motions, arbitrary spatial positions, onboard RGB vision, and distinct humanoid embodiments. Rather than being restricted to fixed launch spots, repetitive single-style motions, or motion-capture cages, the system reliably hits targets across continuously varying positions while preserving expressive, natural body dynamics.
             </p>
             <p>
-              In this preview release, we showcase sustained accuracy over 50 consecutive multi-spot shots, long-range shooting from both the free-throw line and an equivalent side-angle distance, agile pump-fake and catch-and-shoot motions on Unitree G1, as well as cross-embodiment spot shooting on AgiBot A3. More broadly, this capability extends to general throwing, launching, and shooting tasks that demand high spatial precision.
+              In this release, we showcase sustained 50/50 multi-spot shooting accuracy, <strong>vision-guided outdoor shooting</strong> achieving 8/8 consecutive makes (100% accuracy) from an onboard RGB camera without motion capture, long-range shooting from both the free-throw line and an equivalent side-angle distance, agile pump-fake and catch-and-shoot motions on Unitree G1, and cross-embodiment spot shooting on AgiBot A3. More broadly, this capability extends to general throwing, launching, and shooting tasks that demand high spatial precision.
             </p>
           </div>
         </div>
@@ -110,37 +113,57 @@
     <section id="continuous-shots" class="section-block" aria-labelledby="continuous-heading">
       <div class="container">
         <div class="section-header">
+          <div class="section-kicker">50 / 50 CONSECUTIVE STREAK</div>
           <h2 id="continuous-heading" class="section-title">50 Consecutive Multi-Spot Shots</h2>
           <p class="section-lead">
             Sustained shooting accuracy across fifty consecutive makes from <strong>multiple arbitrary positions</strong>.
           </p>
         </div>
 
-        <figure class="square-showcase">
-          <div class="media-frame">
-            <div class="video-stage ratio-1x1">
-              <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
-                <source src="static/videos/setshot_50.mp4" type="video/mp4">
-              </video>
+        <!-- Paired 1:1 Continuous Video + 1:1 Multi-Position Silhouette Composite -->
+        <div class="streak-pair">
+          <figure class="video-card">
+            <div class="media-frame">
+              <div class="video-stage ratio-1x1">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/setshot_50.jpg">
+                  <source src="static/videos/setshot_50.mp4" type="video/mp4">
+                </video>
+              </div>
             </div>
-          </div>
-          <figcaption class="media-meta">
-            <span class="meta-primary">50 / 50 Consecutive Makes</span>
-            <span class="meta-divider" aria-hidden="true">&middot;</span>
-            <span class="meta-secondary">Arbitrary Multi-Spot Evaluation</span>
-          </figcaption>
-        </figure>
+            <figcaption class="media-meta">
+              <span class="meta-primary is-cyan">50 / 50 Consecutive Makes</span>
+              <span class="meta-divider" aria-hidden="true">&middot;</span>
+              <span class="meta-secondary">Continuous Multi-Spot Run</span>
+            </figcaption>
+          </figure>
 
+          <figure class="video-card">
+            <div class="media-frame">
+              <img
+                src="static/images/overview.png"
+                alt="Multi-position silhouette overlay showing the robot scoring from multiple distinct positions"
+                class="overview-image"
+              >
+            </div>
+            <figcaption class="media-meta">
+              <span class="meta-primary">Multi-Position Composite</span>
+              <span class="meta-divider" aria-hidden="true">&middot;</span>
+              <span class="meta-secondary">Overlaid Video Silhouettes</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Full-Width 2:1 All 50 Shots Tiled Montage -->
         <figure class="wide-showcase">
           <div class="media-frame">
             <div class="video-stage ratio-2x1">
-              <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+              <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/setshot_50_grid.jpg">
                 <source src="static/videos/setshot_50_grid.mp4" type="video/mp4">
               </video>
             </div>
           </div>
           <figcaption class="media-meta">
-            <span class="meta-primary">All 50 Shots Tiled</span>
+            <span class="meta-primary is-magenta">All 50 Shots Tiled</span>
             <span class="meta-divider" aria-hidden="true">&middot;</span>
             <span class="meta-secondary">Individual Clips from Every Consecutive Make</span>
           </figcaption>
@@ -148,10 +171,109 @@
       </div>
     </section>
 
+    <!-- Vision-Guided Shooting (Outdoor RGB Camera, 8/8 100%) -->
+    <section id="vision-shooting" class="section-block" aria-labelledby="vision-heading">
+      <div class="container">
+        <div class="vision-showcase">
+
+          <!-- Left: Live 9:16 Vision-Guided Video -->
+          <figure class="vision-video-col">
+            <div class="media-frame is-prism">
+              <span class="frame-corner corner-tl" aria-hidden="true"></span>
+              <span class="frame-corner corner-tr" aria-hidden="true"></span>
+              <span class="frame-corner corner-bl" aria-hidden="true"></span>
+              <span class="frame-corner corner-br" aria-hidden="true"></span>
+              <div class="video-stage ratio-9x16">
+                <video
+                  class="showcase-video"
+                  id="visionShootingVideo"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="static/images/posters/vision_only_8of8.jpg"
+                >
+                  <source src="static/videos/vision_only_8of8.mp4" type="video/mp4">
+                </video>
+                <button
+                  type="button"
+                  class="audio-toggle"
+                  data-audio-for="visionShootingVideo"
+                  aria-label="Unmute video audio"
+                  title="Toggle sound"
+                >
+                  <svg class="icon-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.5 4.8L5.6 8H3v4h2.6l3.9 3.2V4.8z"/>
+                    <path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/>
+                  </svg>
+                  <svg class="icon-sound" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.5 4.8L5.6 8H3v4h2.6l3.9 3.2V4.8z"/>
+                    <path d="M13.5 7.2a4.2 4.2 0 010 5.6M15.8 5a7.2 7.2 0 010 10"/>
+                  </svg>
+                  <span class="audio-label">Muted</span>
+                </button>
+              </div>
+            </div>
+            <figcaption class="media-meta">
+              <span class="meta-primary is-cyan">8 / 8 Consecutive Makes</span>
+              <span class="meta-divider" aria-hidden="true">&middot;</span>
+              <span class="meta-secondary">Outdoor Vision-Guided Run</span>
+            </figcaption>
+          </figure>
+
+          <!-- Right: Editorial Info + Telemetry Metrics + 16:9 Multi-Position Composite -->
+          <div class="vision-info-col">
+            <div class="vision-copy">
+              <div class="vision-kicker">
+                <span class="kicker-dot" aria-hidden="true"></span>
+                <span>ONBOARD RGB PERCEPTION &middot; OUTDOOR</span>
+              </div>
+              <h2 id="vision-heading" class="vision-title">Vision-Guided Shooting</h2>
+              <p class="vision-desc">
+                Guided by a single onboard RGB camera with <strong>zero external motion capture</strong>, AnyShot perceives target geometry in real time and executes <strong>8 consecutive makes (100% accuracy)</strong> from arbitrary positions on an outdoor night court.
+              </p>
+
+              <div class="telemetry-grid" aria-label="Vision-guided shooting performance metrics">
+                <div class="telemetry-card">
+                  <span class="telemetry-value is-cyan">8 / 8</span>
+                  <span class="telemetry-label">Consecutive Makes</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-value is-magenta">100%</span>
+                  <span class="telemetry-label">Outdoor Accuracy</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="telemetry-value is-yellow">RGB Cam</span>
+                  <span class="telemetry-label">Zero MoCap</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="vision-composite">
+              <div class="media-frame">
+                <img
+                  src="static/images/vision_only_cover.jpg"
+                  alt="Outdoor night-court multi-position composite showing four arbitrary Unitree G1 shooting locations and full basketball trajectories"
+                  class="composite-image"
+                >
+              </div>
+              <figcaption class="figure-caption">
+                <span class="caption-label">Outdoor Composite.</span>
+                Multi-exposure overlay across distinct shooting positions achieved with onboard RGB perception.
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- Long-Range Shooting -->
     <section id="long-range" class="section-block" aria-labelledby="longrange-heading">
       <div class="container">
         <div class="section-header">
+          <div class="section-kicker">EXTENDED DISTANCE</div>
           <h2 id="longrange-heading" class="section-title">Long-Range Shooting</h2>
           <p class="section-lead">
             Short-clip demonstrations of accurate long-range shooting from the free-throw line and a comparable side-angle distance.
@@ -162,7 +284,7 @@
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-16x9">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/freethrow.jpg">
                   <source src="static/videos/freethrow.mp4" type="video/mp4">
                 </video>
               </div>
@@ -176,7 +298,7 @@
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-16x9">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/side_angle.jpg">
                   <source src="static/videos/side_angle.mp4" type="video/mp4">
                 </video>
               </div>
@@ -194,6 +316,7 @@
     <section id="expressive-motions" class="section-block" aria-labelledby="expressive-heading">
       <div class="container">
         <div class="section-header">
+          <div class="section-kicker">VERSATILE ATHLETICISM</div>
           <h2 id="expressive-heading" class="section-title">Expressive &amp; Dynamic Motions</h2>
           <p class="section-lead">
             Preserving terminal shooting accuracy seamlessly across agile, non-standard athletic movements.
@@ -204,7 +327,7 @@
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-9x16">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/fake_shot.jpg">
                   <source src="static/videos/fake_shot.mp4" type="video/mp4">
                 </video>
               </div>
@@ -218,7 +341,7 @@
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-9x16">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/catch_and_shoot.jpg">
                   <source src="static/videos/catch_and_shoot.mp4" type="video/mp4">
                 </video>
               </div>
@@ -236,6 +359,7 @@
     <section id="cross-embodiment" class="section-block" aria-labelledby="embodiment-heading">
       <div class="container">
         <div class="section-header">
+          <div class="section-kicker">MULTI-HUMANOID TRANSFER</div>
           <h2 id="embodiment-heading" class="section-title">Cross-Embodiment Demonstration</h2>
           <p class="section-lead">
             Beyond Unitree G1, demonstrating clean transfer to a different humanoid embodiment with stationary spot shooting on AgiBot A3.
@@ -246,26 +370,26 @@
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-9x16">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/a3_shot_1.jpg">
                   <source src="static/videos/a3_shot_1.mp4" type="video/mp4">
                 </video>
               </div>
             </div>
             <figcaption class="card-caption is-minimal">
-              <h3 class="card-title">AgiBot A3 · Shot I</h3>
+              <h3 class="card-title">AgiBot A3 &middot; Shot I</h3>
             </figcaption>
           </figure>
 
           <figure class="video-card">
             <div class="media-frame">
               <div class="video-stage ratio-9x16">
-                <video class="showcase-video" autoplay muted loop playsinline preload="metadata">
+                <video class="showcase-video" autoplay muted loop playsinline preload="metadata" poster="static/images/posters/a3_shot_2.jpg">
                   <source src="static/videos/a3_shot_2.mp4" type="video/mp4">
                 </video>
               </div>
             </div>
             <figcaption class="card-caption is-minimal">
-              <h3 class="card-title">AgiBot A3 · Shot II</h3>
+              <h3 class="card-title">AgiBot A3 &middot; Shot II</h3>
             </figcaption>
           </figure>
         </div>
