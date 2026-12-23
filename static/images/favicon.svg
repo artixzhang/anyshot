@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Chamfered obsidian prism tile -->
+  <path
+    d="M 24 6 H 120 Q 122 6 122 8 V 104 L 104 122 H 8 Q 6 122 6 120 V 24 Z"
+    fill="#0A0F1A"
+    stroke="rgba(146,178,214,0.22)"
+    stroke-width="2"
+  />
+  <!-- Exact 4-corner prism brackets -->
+  <path d="M 6 40 V 24 L 24 6 H 40" stroke="#18E6FF" stroke-width="4" stroke-linecap="square"/>
+  <path d="M 96 6 H 122 V 32" stroke="#FFE642" stroke-width="4" stroke-linecap="square"/>
+  <path d="M 6 96 V 122 H 32" stroke="#18E6FF" stroke-width="4" stroke-linecap="square"/>
+  <path d="M 88 122 H 104 L 122 104 V 88" stroke="#FF2EA8" stroke-width="4" stroke-linecap="square"/>
+
+  <!-- Secondary arbitrary-position dashed arc -->
+  <path
+    d="M 30 98 Q 55 56 88 55"
+    stroke="#18E6FF"
+    stroke-width="4.5"
+    stroke-dasharray="6 8"
+    stroke-linecap="round"
+    opacity="0.58"
+  />
+
+  <!-- Primary bold pure-white shot trajectory -->
+  <path
+    d="M 23 86 Q 48 16 90 54"
+    stroke="#F4F8FE"
+    stroke-width="9"
+    stroke-linecap="round"
+  />
+
+  <!-- Launch origin dot (Electric Cyan) -->
+  <circle cx="23" cy="86" r="8" fill="#18E6FF"/>
+
+  <!-- Precision Target-Lock Ring & Bullseye (Magenta + Signal Yellow) -->
+  <circle cx="91" cy="56" r="16.5" fill="#0A0F1A" stroke="#FF2EA8" stroke-width="6.5"/>
+  <circle cx="91" cy="56" r="6" fill="#FFE642"/>
+</svg>
